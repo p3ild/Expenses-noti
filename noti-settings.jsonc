@@ -1,0 +1,7 @@
+// noti-settings.jsonc — CẤU HÌNH của mục thông báo, sửa được trên giao diện /noti.
+//
+//   public_base_url — gốc URL công khai để dựng link <gốc>/noti/<id> (response POST/PUT trả
+//                     'url'). Để trống = lấy APP_PUBLIC_URL của .env.
+{
+  "public_base_url": "https://dev.tkyt.vn"
+}

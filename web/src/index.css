@@ -1,0 +1,61 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import './base.css' layer(base);
+
+@theme inline {
+
+  --color-skin-app-bg: var(--skin-app-bg);
+  --color-skin-bg: var(--skin-bg);
+  --color-skin-head: var(--skin-head);
+  --color-skin-line: var(--skin-line);
+  --color-skin-fill: var(--skin-fill);
+  --color-skin-fill-hover: var(--skin-fill-hover);
+
+  --color-skin-hover-bg: var(--skin-hover-bg);
+  --color-skin-hover-ink: var(--skin-hover-ink);
+  --color-skin-pick-bg: var(--skin-pick-bg);
+  --color-skin-pick-ink: var(--skin-pick-ink);
+
+  --color-skin-ink: var(--skin-ink);
+  --color-skin-muted: var(--skin-muted);
+  --color-skin-faint: var(--skin-faint);
+
+  --color-skin-accent: var(--skin-accent);
+  --color-skin-accent-strong: var(--skin-accent-strong);
+  --color-skin-accent-fill: var(--skin-accent-fill);
+  --color-skin-accent-fill-hover: var(--skin-accent-fill-hover);
+  --color-skin-accent-bg: var(--skin-accent-bg);
+  --color-skin-accent-ring: var(--skin-accent-ring);
+  --color-skin-ok-line: var(--skin-ok-line);
+  --color-skin-warn: var(--skin-warn);
+  --color-skin-warn-bg: var(--skin-warn-bg);
+  --color-skin-warn-line: var(--skin-warn-line);
+  --color-skin-date: var(--skin-date);
+  --color-skin-card: var(--skin-card);
+  --color-skin-bad: var(--skin-bad);
+  --color-skin-bad-strong: var(--skin-bad-strong);
+  --color-skin-bad-bg: var(--skin-bad-bg);
+  --color-skin-bad-ring: var(--skin-bad-ring);
+  --color-skin-on-strong: var(--skin-on-strong);
+  --color-skin-on-strong-line: var(--skin-on-strong-line);
+
+  --color-card-bg: var(--card-bg);
+  --color-card-line: var(--card-line);
+  --color-page-ink: var(--page-ink);
+
+  --radius-skin: var(--skin-r);
+  --radius-skin-pill: var(--skin-r-pill);
+  --shadow-skin: var(--skin-shadow);
+  --shadow-skin-lift: var(--skin-shadow-lift);
+  --shadow-skin-modal: var(--skin-shadow-modal);
+
+  --animate-pop-res: pop-res-in 360ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes pop-res-in {
+  from { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}

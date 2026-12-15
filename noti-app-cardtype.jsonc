@@ -1,0 +1,69 @@
+// noti-app-cardtype.jsonc — LOẠI THẺ (credit/debit) THEO ỨNG DỤNG, tuỳ chọn lọc bằng regex.
+//
+// Mỗi dòng là MỘT RULE, xét từ trên xuống — rule ĐẦU TIÊN khớp là rule thắng:
+//   app_key        — mã app (techcombank · mb · bidv …); RỖNG = áp cho MỌI app (rule global).
+//   match          — regex JavaScript so với NỘI DUNG thông báo (rỗng = không lọc theo nội dung).
+//   account_match  — regex JavaScript so với SỐ TÀI KHOẢN/thẻ (rỗng = không lọc theo tài khoản).
+//   card_type      — "credit" hoặc "debit"
+//
+// Rule khớp khi MỌI trường regex nó khai đều khớp. Regex hỏng bị bỏ qua khi đọc (xem cardTypeError);
+// popup/saveAppCardTypes từ chối ghi danh sách có regex hỏng. Sửa tay file này, hoặc popup
+// "Loại thẻ theo app" trên page /noti.
+{
+  "app_card_type": [
+    {
+      "app_key": "techcombank",
+      "match": "",
+      "account_match": "9900000001",
+      "card_type": "debit"
+    },
+    {
+      "app_key": "sacombank",
+      "match": "",
+      "account_match": "7007",
+      "card_type": "credit"
+    },
+    {
+      "app_key": "techcombank",
+      "match": "",
+      "account_match": "99000000000002",
+      "card_type": "debit"
+    },
+    {
+      "app_key": "sacombank",
+      "match": "",
+      "account_match": "970000000006",
+      "card_type": "debit"
+    },
+    {
+      "app_key": "mb",
+      "match": "",
+      "account_match": "222222",
+      "card_type": "credit"
+    },
+    {
+      "app_key": "mb",
+      "match": "",
+      "account_match": "111111",
+      "card_type": "credit"
+    },
+    {
+      "app_key": "mb",
+      "match": "",
+      "account_match": "333333",
+      "card_type": "credit"
+    },
+    {
+      "app_key": "vib",
+      "match": "",
+      "account_match": "4444",
+      "card_type": "credit"
+    },
+    {
+      "app_key": "uob",
+      "match": "",
+      "account_match": "6009",
+      "card_type": "credit"
+    }
+  ]
+}

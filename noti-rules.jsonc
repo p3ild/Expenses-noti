@@ -1,0 +1,31 @@
+// noti-rules.jsonc — LUẬT PHÂN LOẠI thông báo TCB: regex khớp trong nội dung → transaction_type.
+//
+// Sửa tay file này, hoặc mở popup "Luật phân loại" trên page /noti (ghi lại cả file, giữ
+// nguyên header này — comment tay thêm ngoài header sẽ mất khi lưu bằng popup).
+//
+// Rule ĐẦU TIÊN khớp là rule thắng. match là regex JavaScript, so với NỘI DUNG đã bóc tách
+// (description), mặc định không phân biệt hoa/thường. Regex hỏng bị bỏ qua khi đọc (xem
+// rulesError); popup/saveRules từ chối ghi danh sách có regex hỏng.
+//
+//   match             — chuỗi regex (vd "\\stt\\s" bắt " TT " có khoảng trắng hai bên)
+//   transaction_type  — nhãn ghi vào cột transaction_type của noti_tcb.tsv khi khớp
+{
+  "rules": [
+    {
+      "match": "hoan tien",
+      "transaction_type": "Hoàn tiền"
+    },
+    {
+      "match": "moca|\\bpos\\b|\\bqr\\b|vqr|chi tiêu|chi tieu|gd the",
+      "transaction_type": "Tiêu dùng"
+    },
+    {
+      "match": "credit payment|disbursement|cashin|cashout|sinh loi|sinh lời|upoint|reset|tra quy|trả quỹ|giao dich cong tien|giao dịch cộng tiền|thanh toan.*chuyen|chuyen.*thanh toan|lpbank_app|ibft|mbvcb|mbct|\\bemb\\b",
+      "transaction_type": "Chuyển nội bộ"
+    },
+    {
+      "match": "thanh toan|thanh toán",
+      "transaction_type": "Thanh toán thẻ"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// noti-block.jsonc — CHẶN thông báo KHÔNG PHẢI biến động số dư của bạn.
+//
+// Khớp → KHÔNG ghi vào noti_tcb (trả saved:false/skipped:true); "?force=1" bỏ qua cổng này.
+//
+//   app_key — mã app (techcombank · mb · bidv · sacombank …), RỖNG = mọi app
+//   match   — regex JavaScript so với TOÀN BỘ body gốc, không phân biệt hoa/thường
+//
+// Rule ĐẦU TIÊN khớp là rule thắng. Sửa tay file này, hoặc popup "Chặn quảng cáo" trên /noti.
+{
+  "block": [
+    {
+      "app_key": "techcombank",
+      "match": "Kèo hời|Ưu đãi|Đặc quyền|hoàn \\d+%|chi tiêu thẻ tín dụng"
+    },
+    {
+      "app_key": "",
+      "match": "TỶ GIÁ NGOẠI TỆ|Tỷ giá [A-Z]{3}/[A-Z]{3} có biến động |ưu đãi"
+    }
+  ]
+}

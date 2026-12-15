@@ -1,0 +1,20 @@
+{
+  "name": "noti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/api/server.mjs",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "test": "npm run test:be && npm run test:fe",
+    "test:be": "node scripts/test-be.mjs",
+    "test:fe": "node scripts/test-fe.mjs"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0"
+  }
+}
